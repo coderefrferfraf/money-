@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      width: 90%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .progress {
+      margin-top: 15px;
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💰 Money Tracker</h2>
+
+  <input type="number" id="goalInput" placeholder="Set your goal ($)">
+  <button onclick="setGoal()">Set Goal</button>
+
+  <h3 id="goalDisplay">Goal: $0</h3>
+  <h3 id="currentDisplay">Current: $0</h3>
+
+  <input type="number" id="addMoneyInput" placeholder="Add money ($)">
+  <button onclick="addMoney()">Add Money</button>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</div>
+
+<script>
+  let goal = 0;
+  let current = 0;
+
+  function setGoal() {
+    const input = document.getElementById('goalInput').value;
+    goal = parseFloat(input) || 0;
+    updateDisplay();
+    saveData();
+  }
+
+  function addMoney() {
+    const input = document.getElementById('addMoneyInput').value;
+    const amount = parseFloat(input) || 0;
+    current += amount;
+    updateDisplay();
+    saveData();
+  }
+
+  function updateDisplay() {
+    document.getElementById('goalDisplay').innerText = 'Goal: $' + goal;
+    document.getElementById('currentDisplay').innerText = 'Current: $' + current;
+
+    let percent = goal > 0 ? (current / goal) * 100 : 0;
+    percent = Math.min(percent, 100);
+    document.getElementById('progressBar').style.width = percent + '%';
+  }
+
+  function saveData() {
+    localStorage.setItem('goal', goal);
+    localStorage.setItem('current', current);
+  }
+
+  function loadData() {
+    goal = parseFloat(localStorage.getItem('goal')) || 0;
+    current = parseFloat(localStorage.getItem('current')) || 0;
+    updateDisplay();
+  }
+
+  window.onload = loadData;
+</script>
+
+</body>
+</html>
